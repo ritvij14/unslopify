@@ -18,11 +18,12 @@ How to audit a UI for slop and report it. Use this in review mode, and at the en
 2. **Read the render report.** `report.json` lists measured problems per width. Fix every "floor" item: overflow, contrast, tiny text, small tap targets, missing alt, missing labels.
 3. **Scan the code.** `node scripts/slop-scan.mjs <src>`. Treat each finding as a question, not a verdict.
 4. **Look at each screenshot.** Full size first, then shrunk to a thumbnail. Use the checks in section 2.
-5. **Walk the tells.** Go through `tells.md` group by group against the screenshots.
-6. **Walk the details.** Spot-check `craft.md` sections 1–8 on the main screen.
-7. **Check the states.** Are empty, loading and error designed? See `states.md`.
-8. **Read the copy.** Every string, as the user. See `copy.md`.
-9. **Report** in the format in section 4.
+5. **Check alignment up close.** Open every `*-align.png` zoom sheet. Fix the flagged pairs, and look at the ones marked OK too. Full-page screenshots hide offsets of 1–4px. For alignment the script doesn't measure, crop the screenshot around it and zoom in yourself. That covers table columns, baselines across side-by-side blocks, and text inside custom controls.
+6. **Walk the tells.** Go through `tells.md` group by group against the screenshots.
+7. **Walk the details.** Spot-check `craft.md` sections 1–8 on the main screen.
+8. **Check the states.** Are empty, loading and error designed? See `states.md`.
+9. **Read the copy.** Every string, as the user. See `copy.md`.
+10. **Report** in the format in section 4.
 
 ## 2. What to look for in a screenshot
 
@@ -30,6 +31,7 @@ How to audit a UI for slop and report it. Use this in review mode, and at the en
 - **Five-second test:** what is it, who is it for, what do I do next?
 - **Count:** how many font sizes, colors, radii, shadow styles and icon styles can you see? More than about 5 sizes or 2–3 accent uses is a smell.
 - **Edges:** do left edges line up? Are gaps between groups bigger than gaps inside them?
+- **Icons next to text:** is each icon centered on the capitals, not on the text's box? Judge this from the zoom sheets. In a full-page screenshot it's too small to see.
 - **Weight:** is there exactly one primary action? Does anything compete with it?
 - **Decoration:** point at each decorative element and say what it does for the user. If you can't, it goes.
 - **The swap test:** if you replaced the logo and the name with another company's, would it still look right? If yes, there is no direction.
@@ -42,7 +44,7 @@ The agent that built a design is blind to its own leaked context and its own def
 
 ```
 You are a senior product designer reviewing screenshots of a UI. You have not seen the code or the brief.
-Files: <list of screenshot paths, with width for each>.
+Files: <list of screenshot paths, with width for each, plus the *-align.png zoom sheets>.
 Product: <one sentence: who it is for and what it does>.
 
 1. In one sentence each: what do you see first, second and third? What is the primary action?
@@ -52,6 +54,8 @@ Product: <one sentence: who it is for and what it does>.
    copy that explains how it was built, placeholder people or invented stats, card-in-card,
    accent stripes, too many font sizes, the cream-serif-terracotta look.
 3. List craft problems: alignment, spacing rhythm, hierarchy, contrast, type, states, mobile layout.
+   For alignment, use the zoom sheets: is each icon centered on the letters next to it?
+   Judge where things sit, not only what they mean.
 4. Give the 10 most important fixes, most important first. For each: where (screen, width, element),
    what is wrong, the smallest fix.
 Be blunt and specific. Don't praise. Don't suggest adding decoration.

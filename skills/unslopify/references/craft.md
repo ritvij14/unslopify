@@ -71,12 +71,17 @@ The detail pass. These are the small choices that separate "it works" from "some
 ## 5. Alignment
 
 - Use one grid. Every block's left edge lines up with something else.
-- **Optical alignment over math.** A play triangle nudges right of center. Round shapes slightly overshoot square ones. Text in a button may need 1px more space on top. Icons align to the text's cap height, not the line box.
+- **Optical alignment over math.** A play triangle nudges right of center. Round shapes slightly overshoot square ones. Text in a button may need 1px more space on top.
+- **Icons next to text center on the letters, not on the text's box.** `items-center` centers boxes. A font's box also keeps empty space below the baseline for tails like "y" and "g". Some fonts keep a lot, including many serifs such as Newsreader. So the letters sit high next to the icon, even with no tail letters in the text. Center the icon on the capitals. For text that starts lowercase, center it between the middle of the capitals and the middle of the lowercase letters. Fixes, best first:
+  - `text-box: trim-both cap alphabetic` on the text trims its box to the capitals and the baseline, so `items-center` then works. Chrome and Safari support it. Where it isn't supported it does nothing, so check Firefox.
+  - Otherwise nudge the text with an `em` value, such as `transform: translateY(0.1em)` or Tailwind `translate-y-[0.1em]`, so the nudge scales with the font size. Take the amount from the measurement, don't guess.
+  - Icons inside running text: `vertical-align: -0.125em` or similar. `baseline` puts the icon's bottom on the baseline, so it sits high.
+  - `shoot.mjs` measures every icon-and-text pair and saves 3x zoom sheets. Re-run it after the fix.
 - Icon plus label buttons: a bit less padding on the icon side, so the whole thing looks centered.
 - Numbers right-aligned in tables, with the same decimals. Text left-aligned. Headers align with their column's content.
 - Baselines line up across columns that sit side by side.
 - Inputs, buttons and selects in one row share one height.
-- Check alignment on the screenshot, not in the code.
+- Check alignment on zoomed-in screenshots, not in the code or the inspector. Both report boxes, not the letters people see.
 
 ## 6. Icons
 

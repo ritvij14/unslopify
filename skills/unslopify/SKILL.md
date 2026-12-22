@@ -54,12 +54,13 @@ You can't judge a design from its code. Render it and look at the pixels.
 node scripts/shoot.mjs <url-or-html-file> --out .unslop/shots
 ```
 
-This saves screenshots at 1440, 768 and 390 wide, plus `report.json` with measured problems. These include horizontal overflow, tiny text, low contrast, small tap targets, too many font sizes and images with no alt. Add `--dark` to also capture dark mode. If Playwright isn't available, use whatever browser or screenshot tool you have. Never skip this step.
+This saves screenshots at 1440, 768 and 390 wide, plus `report.json` with measured problems. These include horizontal overflow, tiny text, low contrast, small tap targets, too many font sizes, images with no alt, and icons that sit off-center from the text next to them. It also saves zoom sheets (`*-align.png`): 3x close-ups of every icon next to text, with a red line at the icon's middle and a blue line at the letters' middle. Add `--dark` to also capture dark mode. If Playwright isn't available, use whatever browser or screenshot tool you have. Never skip this step.
 
 Then open each screenshot:
 
 - **Squint test:** shrink it or blur your eyes. Name what you see 1st, 2nd and 3rd. That order should match what matters.
 - **Five-second test:** can you tell what it is, who it's for and what to do next?
+- **Zoom check:** open every zoom sheet. A full-page screenshot shrinks a 20px logo so far that a 3px offset can't be seen. Look at the close-ups marked OK too, since the measurement can miss things.
 
 ### 5. Scan for tells
 
@@ -122,6 +123,7 @@ These are where agents fail most, even with this skill loaded.
 8. **Animated reveals hide content.** Scroll-triggered fade-ins leave sections invisible in screenshots, print and on slow devices. Content must be visible without JavaScript animation.
 9. **Dark mode as inversion.** Pure `#000` with pure `#fff` text, invisible shadows and oversaturated accents. Dark surfaces get lighter as they rise. Accents lose some saturation.
 10. **Weird for its own sake.** Breaking conventions people rely on (navigation placement, form patterns, standard controls) costs usability. Put identity in the 10–20%, not in the controls.
+11. **Centered in code isn't centered to the eye.** `items-center` and the browser inspector both center boxes, not letters. A font's box keeps empty space below the letters for tails like "y", so the letters can sit 2–4px high next to an icon. The code and the inspector will both say it's fine. Trust the zoom sheets, and fix what `shoot.mjs` flags (see `references/craft.md`, Alignment).
 
 ## Files
 
@@ -134,5 +136,5 @@ Paths are relative to this skill's folder. When you run a script from a project,
 - `references/states.md`: every state to design and how to stress-test a component.
 - `references/review.md`: the review procedure, a fresh-eyes reviewer prompt and the report format.
 - `scripts/slop-scan.mjs`: static scanner. Run `node scripts/slop-scan.mjs --help`.
-- `scripts/shoot.mjs`: screenshots plus render checks. Needs Playwright (`npm i -D playwright` and `npx playwright install chromium` if missing).
+- `scripts/shoot.mjs`: screenshots, render checks and icon-alignment zoom sheets. Needs Playwright (`npm i -D playwright` and `npx playwright install chromium` if missing).
 - `assets/DESIGN.template.md`: template for a project's design direction.

@@ -27,4 +27,4 @@ Paste this into `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/unslopify.mdc`, `.githu
 - Motion: 150–250ms, ease-out, transform and opacity only, respects `prefers-reduced-motion`.
 - Tabular numbers in tables. `text-wrap: balance` on headings. Concentric radii.
 
-**Before calling UI done:** render it and look at screenshots at 1440, 768 and 390 wide. Do a squint test: the 1st, 2nd and 3rd things you notice should be the most important. Then do a subtract pass, a states pass and a copy pass.
+**Before calling UI done:** render it and look at screenshots at 1440, 768 and 390 wide. Do a squint test: the 1st, 2nd and 3rd things you notice should be the most important. Zoom in on every icon that sits next to text (logo, buttons, badges, search fields). It should be centered on the capitals, not on the text's box, which `items-center` and the inspector both report as centered. Then do a subtract pass, a states pass and a copy pass.

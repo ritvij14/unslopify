@@ -19,7 +19,7 @@ skills/unslopify/
 │   └── review.md            audit procedure, fresh-eyes reviewer prompt, report format
 ├── scripts/
 │   ├── slop-scan.mjs        static scanner for tells (no dependencies)
-│   └── shoot.mjs            screenshots at 1440/768/390 plus measured render checks (Playwright)
+│   └── shoot.mjs            screenshots at 1440/768/390, measured render checks and icon-alignment zoom sheets (Playwright)
 └── assets/
     └── DESIGN.template.md   template for a project's design direction
 ```
